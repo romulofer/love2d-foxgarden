@@ -9,13 +9,16 @@ beside `foxgarden`, which compiles it in.
 
 ## What it contributes today
 
-Nothing yet: it is a scaffold that registers under the id `love2d`.
+- A `love` build tool, found by `conf.lua` or `main.lua` in the project root.
+- A run marker (▶) on `love.load`, or on the first `love.*` callback when
+  there is none. It runs the game folder, the nearest one holding `main.lua`,
+  with the `love` on `PATH` (or the macOS app bundle's). The game's `print`
+  reaches the run panel as it is printed (through `stdbuf -oL` when it is on
+  `PATH`), and LÖVE's `Error: <file>:<line>: <message>` lines are clickable.
 
 ## Not here yet
 
-A build tool that runs the game with `love .` (found by `conf.lua` or
-`main.lua`), a run marker on `love.load`, the LÖVE API for
-`lua-language-server`, and a new-project scaffold.
+The LÖVE API for `lua-language-server`, and a new-project scaffold.
 
 ## Development
 

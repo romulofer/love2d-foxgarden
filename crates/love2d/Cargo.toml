@@ -13,3 +13,10 @@ path = "src/lib.rs"
 # `foxgarden-lua`'s, as Kotlin is `foxgarden-spring`'s for `foxgarden-kmp`.
 [dependencies]
 fg-extension = { path = "../../../foxgarden/crates/extension" }
+# Only for the types of the tree the editor hands `run_targets`; the grammar
+# itself is `foxgarden-lua`'s.
+tree-sitter = "0.26.11"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+tree-sitter-lua = "0.5.0"
