@@ -32,12 +32,17 @@ pub(crate) fn game_target(tree: &Tree, source: &str, file: &Path) -> Vec<RunTarg
     let Some(&(first, _)) = callbacks.first() else { return Vec::new() };
     let marked = callbacks.iter().find(|(_, name)| *name == LOAD_CALLBACK).map_or(first, |&(statement, _)| statement);
     let Some(folder) = file.parent() else { return Vec::new() };
-    vec![RunTarget {
-        line: marked.start_position().row,
+    vec![target(folder, marked.start_position().row)]
+}
+
+/// What runs the game of `folder`, marked on `line`.
+pub(crate) fn target(folder: &Path, line: usize) -> RunTarget {
+    RunTarget {
+        line,
         kind: RunKind::Main,
         entry_point: folder.display().to_string(),
         label: folder.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_else(|| "LÖVE".to_string()),
-    }]
+    }
 }
 
 /// The callback `statement` defines, `load` for `function love.load()` or
