@@ -18,13 +18,17 @@ fn a_project_with_a_games_main_file_is_the_game() {
 }
 
 #[test]
-fn the_games_right_below_a_project_are_its_games() {
+fn the_games_below_a_project_are_its_games() {
     let project = tempfile::tempdir().unwrap();
     write(project.path(), "game/main.lua", "function love.load() end\n");
     write(project.path(), "demo/main.lua", "love.graphics.print('hi')\n");
     write(project.path(), "tools/main.lua", "print('not a game')\n");
     write(project.path(), "src/player.lua", "function love.keypressed() end\n");
-    assert_eq!(games_in(project.path()), [project.path().join("demo"), project.path().join("game")]);
+    write(project.path(), "examples/2d/showcase/main.lua", "function love.load() end\n");
+    write(project.path(), "examples/2d/showcase/inner/main.lua", "function love.load() end\n");
+    write(project.path(), "node_modules/a/main.lua", "function love.load() end\n");
+    let games = ["demo", "examples/2d/showcase", "game"].map(|game| project.path().join(game));
+    assert_eq!(games_in(project.path()), games);
 }
 
 #[test]

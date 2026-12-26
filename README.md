@@ -11,7 +11,7 @@ beside `foxgarden`, which compiles it in.
 
 - A `love` build tool, found by `conf.lua` or `main.lua` in the project root.
   Running the project runs the game, whichever of its files is open: the
-  project itself, or the one game in a folder right below it.
+  project itself, or the one game in a folder below it, however deep.
 - A run marker (▶) on `love.load`, or on the first `love.*` callback when
   there is none, in a project of any kind (a library's `examples/`). It runs
   the game folder, the nearest one holding `main.lua`,
